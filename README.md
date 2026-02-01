@@ -6,18 +6,21 @@ In experimental and process-development workflows, engineers and researchers oft
 This repository provides a lightweight, settings-driven utility for generating pair plots and correlation summaries from CSV-based measurement data.  
 
 ---
-## Included features
-This repository currently provides the following functionality:
+## Included files
 
-- Pair plot generation (scatter plots and histograms)
-- Correlation matrix calculation and CSV export
-- Individual scatter plot export for each variable pair
-- Optional regression line overlay
-- Optional correlation coefficient annotation
-- Configurable outlier highlighting and exclusion from correlation calculation
-- Robust CSV loading with encoding fallback (UTF-8 / UTF-8-SIG / CP932)
+This repository includes the following files and directories:
+- `pair-plotter.py`  
+  Main script for generating pair plots, correlation summaries, and individual scatter plots from CSV-based measurement data.  
+  All analysis behavior is controlled via external configuration.
+- `settings.csv`  
+  Configuration file defining input data paths, variables to analyze, plotting options, correlation settings, and outlier handling behavior.  
+  This file enables reproducible and transparent exploratory analysis without modifying the source code.
+- `input data.csv`  
+  Example multivariate process dataset provided for demonstration and testing purposes.  
+  The dataset includes correlated variables, weakly correlated variables, time-dependent trends, and injected outliers.
 
-All analysis behavior is controlled via a simple `settings.csv` file, enabling reproducible and transparent data exploration.
+Generated output files are not included in the repository by default and should be excluded via `.gitignore`.
+
 
 ---
 ## Typical use cases
@@ -38,7 +41,6 @@ Example input files are included for demonstration purposes.
 
 ## Output files
 The tool generates the following outputs in the specified output directory:
-
 - `pairplot.png`  
   Overview pair plot for all selected variables
 - `correlation.csv`  
